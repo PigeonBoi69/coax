@@ -3,7 +3,9 @@
 .shell {
   height: 100%;
   display: grid;
-  grid-template-columns: 208px minmax(0, 1fr) auto;
+  /* Follows the window until the edge is dragged; never more than a third of it. */
+  --sidebar-width: min(var(--sidebar-chosen, clamp(208px, 17vw, 256px)), 34vw);
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) auto;
   grid-template-rows: minmax(0, 1fr) auto;
   grid-template-areas:
     'side main queue'
@@ -13,6 +15,8 @@
 /* Sidebar */
 .sidebar {
   grid-area: side;
+  position: relative;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -29,7 +33,8 @@
   letter-spacing: 0.01em;
 }
 .brand img { width: 26px; height: 26px; }
-.nav { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.side-scroll { flex: 1; min-height: 0; overflow-y: auto; margin-bottom: 8px; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
 .nav a {
   display: flex;
   align-items: center;
@@ -43,9 +48,6 @@
 .nav a[aria-current='page'] { background: var(--bg-active); color: var(--text); }
 .nav a[aria-current='page'] .icon { color: var(--accent); }
 
-.account { margin-top: auto; padding: 10px 4px 0 10px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 6px; }
-.account-name { flex: 1; min-width: 0; font-size: 13px; line-height: 1.45; }
-.account-name .server { font-size: 12px; color: var(--text-faint); }
 
 .main { grid-area: main; position: relative; min-width: 0; min-height: 0; }
 

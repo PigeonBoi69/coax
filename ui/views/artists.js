@@ -3,6 +3,7 @@ import { artistMenu } from '../components/actions.js';
 import { favouriteButton, ratingStars } from '../components/annotate.js';
 import { albumCard, artistCard, artistRow } from '../components/cards.js';
 import { cover } from '../components/cover.js';
+import { downloadButton } from '../components/download-actions.js';
 import { withMenu } from '../components/menu.js';
 import { collection } from '../components/virtual.js';
 import { tintFromArt } from '../lib/colour.js';
@@ -37,7 +38,7 @@ export async function artist(app, el, { id }) {
         h('div', { class: 'hero-kind' }, 'Artist'),
         h('h1', null, data.name),
         h('div', { class: 'hero-meta' }, count(data.album.length, 'album')),
-        h('div', { class: 'hero-actions' }, playButtons(app, songs), favouriteButton(data), ratingStars(data))));
+        h('div', { class: 'hero-actions' }, playButtons(app, songs), downloadButton(app, 'artist', data), favouriteButton(data), ratingStars(data))));
   tintFromArt(hero, picture);
   el.append(
     hero,

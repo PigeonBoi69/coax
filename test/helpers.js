@@ -5,10 +5,11 @@ import { join } from 'node:path';
 import { createApp } from '../server/app.js';
 import { loadConfig } from '../server/config.js';
 
-export async function startCoax(env = {}, options) {
+export async function startCoax(env = {}, options, extra = {}) {
   const dataDir = mkdtempSync(join(tmpdir(), 'coax-test-'));
-  const coax = createApp(loadConfig({ DATA_DIR: dataDir, ...env }), options);
+  const coax = createApp({ ...loadConfig({ DATA_DIR: dataDir, ...env }), ...extra }, options);
   const server = coax.app.listen(0, '127.0.0.1');
+  coax.attach(server);
   await new Promise((resolve) => server.once('listening', resolve));
   return {
     ...coax,

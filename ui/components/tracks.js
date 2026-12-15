@@ -15,21 +15,24 @@ const artistLink = (song) => song.artistId
   ? h('a', { class: 'track-artist truncate', href: `#/artist/${encodeURIComponent(song.artistId)}` }, song.artist)
   : h('span', { class: 'track-artist truncate' }, song.artist);
 
-export function trackRow(app, song, { number, play, showAlbum }) {
-  const menu = () => songMenu(app, song, { play });
+/**
+ * @param {object} options
+ * @param {Array} [options.extra]  more menu entries, from the list the song is in
+ * @param {object} [options.attrs]  more attributes and handlers for the row
+ */
+export function trackRow(app, song, { number, play, showAlbum, extra, attrs }) {
+  const menu = () => songMenu(app, song, { play, extra });
   const current = app.player.song?.id === song.id;
-  return h('div', {
+  const row = h('div', {
     class: `track-row${current ? ' is-current' : ''}`,
     tabindex: '0',
     dataset: { songId: song.id },
     onContextmenu: withMenu(menu),
     onDblclick: play,
-    onKeydown: (event) => {
-      if (event.key === 'Enter' && event.target === event.currentTarget) play();
-    },
     onPointerup: (event) => {
       if (event.pointerType === 'touch' && !event.target.closest('a, button')) play();
     },
+    ...attrs,
   },
   h('div', { class: 'track-index' },
     h('span', null, number),
@@ -52,6 +55,10 @@ export function trackRow(app, song, { number, play, showAlbum }) {
     },
     onDblclick: (e) => e.stopPropagation(),
   }, icon('more')));
+  row.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && event.target === row) play();
+  });
+  return row;
 }
 
 const COLUMNS = [
@@ -81,7 +88,7 @@ export function trackHead({ showAlbum = true, sort, onSort } = {}) {
  * A virtualised table over `songs()`, which may change (sorting); call
  * refresh() when it does.
  */
-export function trackTable(app, { scroller, songs, showAlbum = true }) {
+export function trackTable(app, { scroller, songs, showAlbum = true, rowOptions }) {
   const list = virtualList({
     scroller,
     count: songs().length,
@@ -90,6 +97,7 @@ export function trackTable(app, { scroller, songs, showAlbum = true }) {
       number: index + 1,
       showAlbum,
       play: () => app.player.playSongs(songs(), { start: index }),
+      ...rowOptions?.(index),
     }),
   });
   return { ...list, refresh: () => list.refresh(songs().length) };

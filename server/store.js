@@ -61,6 +61,19 @@ export function openStore({ dataDir, vault, sessionDays, now = Date.now }) {
     FROM sessions s JOIN accounts a ON a.id = s.account_id
     WHERE s.token_hash = ?
   `);
+  const findAccount = db.prepare(
+    'SELECT id, server_url, username_key, username, credential, server_info FROM accounts WHERE id = ?',
+  );
+  const listActive = db.prepare(
+    'SELECT id, server_url, username_key, username, credential, server_info FROM accounts WHERE credential IS NOT NULL',
+  );
+  const describe = (row) => ({
+    accountId: row.id,
+    serverUrl: row.server_url,
+    username: row.username,
+    auth: row.credential ? vault.open(row.credential, context(row.server_url, row.username_key)) : null,
+    serverInfo: JSON.parse(row.server_info),
+  });
   const extendSession = db.prepare('UPDATE sessions SET expires_at = ? WHERE token_hash = ?');
   const deleteSession = db.prepare('DELETE FROM sessions WHERE token_hash = ?');
   const deleteAccountSessions = db.prepare('DELETE FROM sessions WHERE account_id = ?');
@@ -109,13 +122,18 @@ export function openStore({ dataDir, vault, sessionDays, now = Date.now }) {
       }
       const renewed = now() + sessionDays * DAY;
       if (renewed - row.expires_at > DAY) extendSession.run(renewed, hash);
-      return {
-        accountId: row.id,
-        serverUrl: row.server_url,
-        username: row.username,
-        auth: row.credential ? vault.open(row.credential, context(row.server_url, row.username_key)) : null,
-        serverInfo: JSON.parse(row.server_info),
-      };
+      return describe(row);
+    },
+
+    /** An account by id, as session() describes it, or null. Used by background work. */
+    account(accountId) {
+      const row = findAccount.get(accountId);
+      return row && describe(row);
+    },
+
+    /** Every account that is signed in somewhere, so background work can keep going. */
+    activeAccounts() {
+      return listActive.all().map(describe);
     },
 
     endSession(token) {

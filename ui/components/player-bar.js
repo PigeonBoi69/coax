@@ -4,6 +4,7 @@ import { playbackFormat } from '../lib/format.js';
 import { songMenu } from './actions.js';
 import { favouriteButton } from './annotate.js';
 import { cover } from './cover.js';
+import { devicePicker } from './device-picker.js';
 import { icon } from './icons.js';
 import { withMenu } from './menu.js';
 import { fill, iconButton, seekBar, transport } from './transport.js';
@@ -33,11 +34,12 @@ export function playerBar(app, { onToggleQueue, onExpand }) {
   const expand = iconButton('expand', 'Now playing', onExpand);
   expand.classList.add('expand-btn');
   const queue = iconButton('queue', 'Queue', onToggleQueue);
+  const devices = devicePicker(app);
 
   const element = h('footer', { class: 'player' },
     now,
     h('div', { class: 'transport' }, buttons.element, seek.element),
-    h('div', { class: 'output' }, format, mute, volume, expand, queue));
+    h('div', { class: 'output' }, devices.badge, format, mute, volume, devices.button, expand, queue));
 
   function drawFormat() {
     const { song } = player;
@@ -93,6 +95,7 @@ export function playerBar(app, { onToggleQueue, onExpand }) {
     queueButton: queue,
     destroy() {
       offs.forEach((off) => off());
+      devices.destroy();
       buttons.destroy();
       seek.destroy();
     },

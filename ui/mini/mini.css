@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--bg-raised); color: var(--text);
+  font: 13px/1.3 system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-app-region: drag;
+  border: 1px solid var(--line-strong);
+}
+button, .controls { -webkit-app-region: no-drag; }
+.art { flex: none; width: 72px; height: 72px; border-radius: 6px; background: var(--bg-overlay) center / cover; }
+.meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.meta strong { font: 700 17px var(--font-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta span { color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { margin-top: 6px; height: 3px; border-radius: 2px; background: var(--line-strong); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+.controls { display: flex; gap: 4px; }
+button { border: 0; background: transparent; color: var(--text); font-size: 16px; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+button:hover { background: var(--bg-overlay); }
+button:focus-visible { outline: 2px solid var(--accent); }
+#toggle { background: var(--accent); color: var(--accent-text); }
+.corner { position: absolute; top: 2px; right: 4px; display: flex; }
+.corner button { width: 22px; height: 22px; font-size: 11px; color: var(--text-dim); }
+#toggle .i-pause, #toggle[data-state='playing'] .i-play { display: none; }
+#toggle[data-state='playing'] .i-pause { display: inline; }
+button svg { display: block; margin: auto; }

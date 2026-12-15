@@ -8,3 +8,4 @@ secret.key
 .DS_Store
 ._*
 .claude/settings.local.json
+dist/

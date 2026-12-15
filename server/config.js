@@ -14,6 +14,8 @@ export function loadConfig(env = process.env) {
     dataDir,
     navidromeUrl: (env.NAVIDROME_URL || '').trim(),
     allowedServers: (env.ALLOWED_SERVERS || '').split(',').map((s) => s.trim()).filter(Boolean),
+    // The address people outside would use, if a guest link should not be built from the host's own address.
+    publicUrl: (env.PUBLIC_URL || '').trim().replace(/\/+$/, ''),
     secretKey: env.SECRET_KEY || '',
     trustProxy: trustProxy(env.TRUST_PROXY),
     sessionDays: Number(env.SESSION_DAYS || 90),

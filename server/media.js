@@ -14,6 +14,7 @@ const RESPONSE_HEADERS = [
 // it must not be able to serve a web page from this origin.
 export const AUDIO_TYPES = /^(audio\/|application\/ogg|application\/octet-stream|video\/(mp4|webm|ogg))/i;
 export const IMAGE_TYPES = /^image\//i;
+export const DOWNLOAD_TYPES = /^(audio\/|application\/(zip|x-zip-compressed|octet-stream|ogg))/i;
 
 /** At most `size` callers hold a slot per key; the rest wait their turn. */
 export function createGate(size) {
@@ -33,7 +34,7 @@ export function createGate(size) {
   };
 }
 
-export async function relay(req, res, client, endpoint, params, { types, cacheControl }) {
+export async function relay(req, res, client, endpoint, params, { types, cacheControl, attachment = false }) {
   const controller = new AbortController();
   res.on('close', () => controller.abort());
 
@@ -74,6 +75,11 @@ export async function relay(req, res, client, endpoint, params, { types, cacheCo
   res.status(statusCode);
   for (const name of RESPONSE_HEADERS) {
     if (upstream.headers[name]) res.setHeader(name, upstream.headers[name]);
+  }
+  if (attachment) {
+    // Saved by the browser, under the name the server gave it. Never shown as a page.
+    const given = upstream.headers['content-disposition'] ?? '';
+    res.setHeader('content-disposition', /^attachment/i.test(given) ? given : 'attachment');
   }
   res.setHeader('cache-control', cacheControl);
   res.setHeader('vary', 'cookie');

@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.4 system-ui, sans-serif; }
+main { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 90px; }
+.kicker { margin: 0; color: var(--accent); font: 600 13px var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; }
+h1 { margin: 2px 0 4px; font: 700 34px/1.1 var(--font-display); overflow-wrap: anywhere; }
+.lede { margin: 0 0 18px; color: var(--text-dim); }
+#q {
+  width: 100%; padding: 13px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--bg-raised); color: var(--text); font: inherit; font-size: 17px;
+}
+#q:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+#status { min-height: 1.4em; margin: 10px 2px; color: var(--text-dim); }
+#results { list-style: none; margin: 0; padding: 0; }
+#results li { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
+#results li + li { border-top: 1px solid var(--line); }
+.art { flex: none; width: 48px; height: 48px; border-radius: 4px; background: var(--bg-overlay) center / cover; }
+.text { flex: 1 1 auto; min-width: 0; }
+.text strong, .text span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text span { color: var(--text-dim); font-size: 14px; }
+button {
+  flex: none; min-width: 72px; padding: 10px 14px; border: 0; border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-text); font: 700 15px var(--font-display); cursor: pointer;
+}
+button:disabled { background: var(--bg-overlay); color: var(--text-dim); cursor: default; }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+#who { margin-top: 28px; color: var(--text-dim); font-size: 14px; }
+#who summary { cursor: pointer; }
+#who label { display: block; margin-top: 8px; }
+#who input { display: block; width: 100%; margin-top: 6px; padding: 10px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-raised); color: var(--text); font: inherit; }
+#toast {
+  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100% - 32px);
+  padding: 11px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg-overlay); box-shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+}
+#toast[hidden] { display: none; }
+.ended main { text-align: center; padding-top: 22vh; }

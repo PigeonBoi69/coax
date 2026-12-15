@@ -4,10 +4,16 @@
 import { h, replace } from './lib/dom.js';
 import { album, albums } from './views/albums.js';
 import { artist, artists } from './views/artists.js';
+import { downloadsView } from './views/downloads.js';
 import { favourites } from './views/favourites.js';
 import { genre, genres } from './views/genres.js';
 import { home } from './views/home.js';
+import { party } from './views/party.js';
+import { playlistsView, playlistView } from './views/playlists.js';
+import { radio } from './views/radio.js';
+import { search } from './views/search.js';
 import { settingsView } from './views/settings.js';
+import { stats } from './views/stats.js';
 import { loading, notice } from './views/shared.js';
 import { tracks } from './views/tracks.js';
 
@@ -21,6 +27,13 @@ const ROUTES = {
   genres: { view: genres, nav: 'genres' },
   genre: { view: genre, param: 'name', nav: 'genres' },
   favourites: { view: favourites, param: 'tab', nav: 'favourites' },
+  search: { view: search, param: 'query', nav: 'search' },
+  playlists: { view: playlistsView, nav: 'playlists' },
+  playlist: { view: playlistView, param: 'id', nav: 'playlists' },
+  downloads: { view: downloadsView, nav: 'downloads' },
+  radio: { view: radio, nav: 'radio' },
+  party: { view: party, nav: 'party' },
+  stats: { view: stats, nav: 'stats' },
   settings: { view: settingsView, nav: 'settings' },
 };
 

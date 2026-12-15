@@ -27,6 +27,8 @@ export class Scrobbler {
 
   start(song, position = 0) {
     this.stop();
+    // A radio station has no play count to keep.
+    if (song.radio) return;
     this.#song = song;
     this.#listened = 0;
     this.#lastPosition = position;

@@ -27,8 +27,9 @@
     border: 0;
     border-top: 1px solid var(--line);
   }
-  .sidebar .brand, .account { display: none; }
-  .nav { flex: 1; flex-direction: row; gap: 0; overflow: visible; }
+  .sidebar .brand, .pins, .side-resize, .shelf-nav { display: none; }
+  .side-scroll { display: contents; }
+  .nav { flex: 1; flex-direction: row; gap: 0; }
   .nav a.nav-extra { display: none; }
   .nav a, .nav-more {
     flex: 1;

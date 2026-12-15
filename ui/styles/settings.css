@@ -79,4 +79,17 @@
 .colour { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-dim); cursor: pointer; }
 .colour input { width: 34px; height: 30px; padding: 2px; cursor: pointer; }
 
-.about { margin: 0; text-align: center; font-size: 12px; color: var(--text-faint); }
+.setting-note { margin: 12px 0 0; font-size: 13px; color: var(--text-dim); }
+.shortcuts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 14px 0 0; }
+.shortcuts dt, .shortcuts dd { margin: 0; }
+.shortcuts dd { color: var(--text-dim); }
+kbd { padding: 2px 7px; border: 1px solid var(--line-strong); border-radius: 4px; font: 12px var(--font-mono); white-space: nowrap; }
+
+.slider-control { flex: 0 1 240px; min-width: 160px; flex-wrap: nowrap; }
+.range-value { flex: none; min-width: 3ch; text-align: right; font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+
+.eq-bands { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.eq-bands.is-off { opacity: 0.45; }
+.eq-band { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; font-size: 12px; color: var(--text-dim); }
+.eq-band output { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--text-faint); white-space: nowrap; }
+.eq-band input { writing-mode: vertical-lr; direction: rtl; height: 150px; width: 22px; margin: 0; accent-color: var(--accent); cursor: pointer; }

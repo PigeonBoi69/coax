@@ -9,6 +9,10 @@
 //
 // Link-local (which includes cloud metadata services), multicast and the
 // unspecified address are refused for servers nobody vouched for.
+//
+// The desktop app runs on the listener's own computer, where reaching their home
+// server is the point. It passes allowLocal, which permits private networks but
+// keeps refusing the addresses above.
 
 import { lookup as dnsLookup } from 'node:dns';
 import { BlockList, isIP } from 'node:net';
@@ -77,7 +81,7 @@ const isUnder = (base, candidate) => {
   return a.origin === b.origin && `${b.pathname}/`.startsWith(`${a.pathname.replace(/\/+$/, '')}/`);
 };
 
-export function createAddressPolicy({ lockedUrl = '', allowed = [] } = {}) {
+export function createAddressPolicy({ lockedUrl = '', allowed = [], allowLocal = false } = {}) {
   const locked = lockedUrl ? parseServerUrl(lockedUrl) : '';
   const list = allowed.filter(Boolean).map(parseServerUrl);
 
@@ -99,7 +103,7 @@ export function createAddressPolicy({ lockedUrl = '', allowed = [] } = {}) {
   function checkAddress(address, vouched) {
     if (vouched) return;
     const kind = classifyAddress(address);
-    if (kind === 'public') return;
+    if (kind === 'public' || (kind === 'local' && allowLocal)) return;
     throw new AddressError(
       kind === 'local'
         ? 'That address is on a private network. The person running Coax needs to add it to NAVIDROME_URL or ALLOWED_SERVERS.'

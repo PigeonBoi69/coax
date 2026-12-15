@@ -3,6 +3,7 @@ import { favouriteButton, ratingStars } from '../components/annotate.js';
 import { albumMenu } from '../components/actions.js';
 import { albumCard, albumRow } from '../components/cards.js';
 import { cover } from '../components/cover.js';
+import { downloadButton } from '../components/download-actions.js';
 import { icon } from '../components/icons.js';
 import { openMenu, withMenu } from '../components/menu.js';
 import { report } from '../components/toast.js';
@@ -126,7 +127,7 @@ export async function album(app, el, { id }) {
           count(data.song.length, 'track'),
           duration(data.duration),
         ].filter(Boolean).map((part) => [' · ', Array.isArray(part) ? part[1] : part])),
-      h('div', { class: 'hero-actions' }, playButtons(app, songs), favouriteButton(data), ratingStars(data), more)));
+      h('div', { class: 'hero-actions' }, playButtons(app, songs), downloadButton(app, 'album', data), favouriteButton(data), ratingStars(data), more)));
 
   const rows = [];
   let disc = null;

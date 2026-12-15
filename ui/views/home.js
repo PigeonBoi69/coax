@@ -1,6 +1,7 @@
 import { library } from '../data/library.js';
 import { albumCard } from '../components/cards.js';
 import { icon } from '../components/icons.js';
+import { shelf } from '../components/shelf.js';
 import { report } from '../components/toast.js';
 import { h, replace } from '../lib/dom.js';
 import { viewHead } from './shared.js';
@@ -23,12 +24,11 @@ export async function home(app, el) {
 
   replace(shelves, await Promise.all(SHELVES.map(async ([type, title, empty]) => {
     const { albums } = await library.albums({ type, size: 18 });
-    return h('section', { class: 'shelf' },
-      h('div', { class: 'shelf-head' },
-        h('h2', null, title),
-        albums.length > 0 && h('a', { href: `#/albums/${type}` }, 'See all')),
-      albums.length
-        ? h('div', { class: 'shelf-row' }, albums.map((album) => albumCard(app, album)))
-        : h('p', { class: 'shelf-empty' }, empty));
+    return shelf({
+      title,
+      items: albums.map((album) => albumCard(app, album)),
+      seeAll: albums.length > 0 ? `#/albums/${type}` : '',
+      empty,
+    });
   })));
 }

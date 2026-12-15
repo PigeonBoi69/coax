@@ -63,6 +63,10 @@
 .shelf-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
 .shelf-head h2 { margin-right: auto; }
 .shelf-head a { font-size: 12px; color: var(--text-dim); }
+.shelf-nav { display: flex; gap: 2px; margin: -4px -4px -4px 0; }
+.shelf-nav .icon-btn { width: 28px; height: 28px; }
+.shelf-nav .icon-btn:disabled { opacity: 0.3; cursor: default; }
+.shelf-nav[hidden] { display: none; }
 .shelf-row { display: grid; grid-auto-flow: column; grid-auto-columns: 164px; gap: 16px; overflow-x: auto; padding: 2px 2px 8px; }
 .shelf-empty { color: var(--text-faint); font-size: 13px; padding: 4px 0; }
 
@@ -119,7 +123,7 @@
 
 .fav { width: 30px; height: 30px; color: var(--text-faint); visibility: hidden; }
 .fav[aria-pressed='true'] { color: var(--accent); visibility: visible; }
-.fav[aria-pressed='true'] svg { fill: currentColor; }
+.fav[aria-pressed='true'] svg path { fill: currentColor; }
 .track-row:hover .fav, .fav:focus-visible, .now .fav, .hero .fav { visibility: visible; }
 
 .rating { display: inline-flex; visibility: hidden; }
@@ -127,7 +131,7 @@
 .rating button { padding: 0 1px; color: var(--text-faint); line-height: 0; }
 .rating button .icon { width: 14px; height: 14px; }
 .rating button.is-on { color: var(--accent); }
-.rating button.is-on svg { fill: currentColor; }
+.rating button.is-on svg path { fill: currentColor; }
 .rating button:hover { color: var(--accent-strong); }
 
 .row-more { width: 30px; height: 30px; visibility: hidden; }

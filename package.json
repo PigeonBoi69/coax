@@ -4,19 +4,87 @@
   "private": true,
   "description": "A music player for Navidrome: desktop apps and a multi-user web app.",
   "type": "module",
+  "main": "desktop/main.js",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
     "start": "node server/index.js",
+    "desktop": "electron .",
     "test": "node --test \"test/*.test.js\"",
-    "fonts": "node dev/vendor-fonts.mjs"
+    "fonts": "node dev/vendor-fonts.mjs",
+    "dist:mac": "electron-builder --mac dmg --arm64",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:dir": "electron-builder --dir"
   },
   "dependencies": {
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "ws": "8.23.2"
   },
   "devDependencies": {
     "@fontsource/jetbrains-mono": "^5.2.8",
-    "@fontsource/rajdhani": "^5.2.7"
+    "@fontsource/rajdhani": "^5.2.7",
+    "electron": "45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Coax",
+  "license": "UNLICENSED",
+  "build": {
+    "appId": "app.coax.player",
+    "productName": "Coax",
+    "copyright": "Coax",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/**",
+      "server/**",
+      "core/**",
+      "ui/**",
+      "package.json",
+      "!**/*.md",
+      "!desktop/assets/*.svg"
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSHumanReadableCopyright": "Coax"
+      }
+    },
+    "afterPack": "build/ad-hoc-sign.cjs",
+    "dmg": {
+      "title": "Coax ${version}",
+      "artifactName": "Coax-${version}-arm64.dmg"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Coax-Setup-${version}-x64.exe",
+      "deleteAppDataOnUninstall": false
+    }
   }
 }

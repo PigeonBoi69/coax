@@ -220,3 +220,18 @@ describe('deployment rules', () => {
     rmSync(first.dataDir, { recursive: true, force: true });
   });
 });
+
+test('asks for a new sign-in when the operator points the app at another server', async () => {
+  const person = await signIn(alicePass);
+  const moved = await startCoax({ NAVIDROME_URL: 'http://elsewhere.example:4533', DATA_DIR: coax.dataDir });
+  try {
+    const again = browser(moved.port);
+    again.cookie = person.cookie;
+    const session = await again.request('/api/session');
+    // 401 is what sends the app to its login form.
+    assert.equal(session.status, 401);
+    assert.equal(session.json.code ?? session.json.error?.code, 'signed-out');
+  } finally {
+    await moved.stop();
+  }
+});

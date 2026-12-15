@@ -43,3 +43,16 @@ export function playbackFormat(song, converted) {
     title: `Converted by Navidrome from ${source} to ${sent}`,
   };
 }
+
+/** 1536 becomes "1.5 KB". */
+export function bytes(size = 0) {
+  if (size < 1000) return `${size} B`;
+  const units = ['KB', 'MB', 'GB', 'TB'];
+  let value = size;
+  let unit = -1;
+  while (value >= 1000 && unit < units.length - 1) {
+    value /= 1000;
+    unit += 1;
+  }
+  return `${value >= 100 ? Math.round(value) : value.toFixed(1)} ${units[unit]}`;
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Add a song</title>
+  <link rel="stylesheet" href="/styles/fonts.css">
+  <link rel="stylesheet" href="/themes/bnc.css">
+  <link rel="stylesheet" href="/party/guest.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">You’re invited</p>
+      <h1 id="title">Party</h1>
+      <p class="lede">Find a song and add it to the queue.</p>
+    </header>
+    <form id="search" role="search" autocomplete="off">
+      <input id="q" type="search" name="q" placeholder="Search for a song or artist" aria-label="Search for a song or artist" enterkeyhint="search" autocapitalize="off" spellcheck="false">
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <ul id="results"></ul>
+    <details id="who">
+      <summary>Your name <span id="whoname"></span></summary>
+      <label>Shown to the host when you add a song, if you like.
+        <input id="name" type="text" maxlength="24" autocomplete="nickname">
+      </label>
+    </details>
+  </main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/party/guest.js" type="module"></script>
+</body>
+</html>

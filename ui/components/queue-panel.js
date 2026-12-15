@@ -3,6 +3,7 @@ import { songMenu } from './actions.js';
 import { cover } from './cover.js';
 import { icon } from './icons.js';
 import { withMenu } from './menu.js';
+import { saveQueue } from './playlist-actions.js';
 import { virtualList } from './virtual.js';
 
 const ROW = 48;
@@ -86,6 +87,7 @@ export function queuePanel(app, { onClose }) {
   const element = h('aside', { class: 'queue', 'aria-label': 'Queue', hidden: true },
     h('div', { class: 'queue-head' },
       h('h2', null, 'Queue'),
+      h('button', { class: 'icon-btn', 'aria-label': 'Save as playlist', title: 'Save as playlist', onClick: () => player.queue.length && saveQueue(app) }, icon('save')),
       h('button', { class: 'icon-btn', 'aria-label': 'Clear queue', title: 'Clear queue', onClick: () => player.clear() }, icon('trash')),
       h('button', { class: 'icon-btn', 'aria-label': 'Close queue', onClick: onClose }, icon('close'))),
     scroller);
