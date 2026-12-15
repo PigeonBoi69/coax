@@ -1,0 +1,22 @@
+{
+  "name": "coax",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A music player for Navidrome: desktop apps and a multi-user web app.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test \"test/*.test.js\"",
+    "fonts": "node dev/vendor-fonts.mjs"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.2.8",
+    "@fontsource/rajdhani": "^5.2.7"
+  }
+}

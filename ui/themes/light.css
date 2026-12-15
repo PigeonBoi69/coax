@@ -1,0 +1,26 @@
+/* Clean Light: paper white, ink and a clear blue. */
+[data-theme='light'] {
+  color-scheme: light;
+  --font-display: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bg: #f6f5f1;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffff;
+  --line: rgba(30, 35, 60, 0.11);
+  --line-strong: rgba(30, 35, 60, 0.22);
+  --text: #1a1c26;
+  --text-dim: #565b6c;
+  --text-faint: #83889a;
+  --accent: #2563eb;
+  --accent-2: #db2777;
+  --accent-3: #7c3aed;
+  --accent-text: #ffffff;
+  --c1: #2563eb;
+  --c2: #db2777;
+  --c3: #7c3aed;
+  --c4: #d97706;
+  --c5: #059669;
+  --c6: #dc2626;
+  --backdrop: var(--bg);
+  --shadow: 0 16px 40px rgba(30, 35, 60, 0.18);
+  --radius: 8px;
+}

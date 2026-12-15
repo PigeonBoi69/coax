@@ -1,0 +1,10 @@
+# Only what the image needs. Anything else, including local data and settings,
+# stays out by default.
+*
+!package.json
+!package-lock.json
+!core
+!server
+!ui
+**/.DS_Store
+**/._*

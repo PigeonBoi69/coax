@@ -1,0 +1,79 @@
+/* Layout choices from Settings, list views and the full-screen player. */
+
+/* Compact spacing */
+[data-density='compact'] .track-row:not(.track-head) { height: 34px; }
+[data-density='compact'] .track-main { flex-direction: row; align-items: baseline; gap: 10px; }
+[data-density='compact'] .track-main .track-title { flex: 0 1 auto; }
+[data-density='compact'] .track-main .track-artist { flex: 0 1 auto; }
+[data-density='compact'] .track-index { height: 24px; }
+[data-density='compact'] .nav a { padding-top: 4px; padding-bottom: 4px; }
+[data-density='compact'] .view-head { padding-top: 16px; padding-bottom: 10px; }
+[data-density='compact'] .hero .cover { width: 144px; height: 144px; }
+[data-density='compact'] .shelf-row { grid-auto-columns: 128px; }
+[data-density='compact'] .grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+
+/* Player bar along the top */
+@media (min-width: 761px) {
+  [data-bar='top'] .shell { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'bar bar bar' 'side main queue'; }
+  [data-bar='top'] .player { border-top: 0; border-bottom: 1px solid var(--line); }
+  [data-bar='top'] .toasts { bottom: 16px; }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  [data-bar='top'] .queue { top: 92px; bottom: 0; }
+}
+
+/* List layout for albums and artists */
+.media-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  margin: 0 14px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+}
+.media-row:hover { background: var(--bg-hover); }
+.media-row > a > .cover, .media-row > .cover { width: 46px; height: 46px; }
+[data-density='compact'] .media-row > a > .cover, [data-density='compact'] .media-row > .cover { width: 34px; height: 34px; }
+.media-row .card-title { margin: 0; }
+.media-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+[data-density='compact'] .media-text { flex-direction: row; align-items: baseline; gap: 10px; }
+.media-year, .media-count, .media-time { flex: none; font-size: 13px; color: var(--text-dim); text-align: right; font-variant-numeric: tabular-nums; }
+.media-year { width: 44px; }
+.media-count { width: 76px; }
+.media-time { width: 84px; }
+
+/* Full-screen "now playing" */
+.now-playing {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: calc(12px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--art, transparent) 40%, transparent), transparent 70%), var(--bg);
+}
+.now-playing[hidden] { display: none; }
+.np-head { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 520px; font: 700 15px var(--font-display); }
+.np-art { width: min(100%, 46vh, 460px); margin: auto 0 0; }
+.np-art .cover { width: 100%; height: auto; aspect-ratio: 1; border-radius: calc(var(--radius) + 6px); box-shadow: var(--shadow); }
+.np-info { display: flex; align-items: flex-end; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; width: 100%; max-width: 520px; }
+.np-text { display: flex; flex-direction: column; min-width: 0; }
+.np-text h2 { font-size: 27px; font-weight: 700; overflow-wrap: anywhere; }
+.np-rate { display: flex; align-items: center; gap: 8px; }
+.np-rate .fav, .np-rate .rating { visibility: visible; }
+.np-rate .rating button .icon { width: 19px; height: 19px; }
+.now-playing .seek { max-width: 520px; }
+.now-playing .seek .range::-webkit-slider-thumb { opacity: 1; width: 15px; height: 15px; margin-top: -6px; }
+.now-playing .transport-buttons { width: 100%; max-width: 420px; justify-content: space-between; }
+.now-playing .transport-buttons .icon-btn { width: 48px; height: 48px; }
+.now-playing .transport-buttons .icon { width: 24px; height: 24px; }
+.now-playing .play-btn { width: 68px; height: 68px; }
+.now-playing .play-btn .icon { width: 30px; height: 30px; }
+.np-foot { margin-bottom: auto; min-height: 24px; }
+
+.nav-more { display: none; }
+

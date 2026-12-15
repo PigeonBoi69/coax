@@ -1,0 +1,42 @@
+/* Retro: a bevelled metal deck with a green display, after the desktop players of the late nineties. */
+[data-theme='retro'] {
+  color-scheme: dark;
+  --font-display: 'Rajdhani', system-ui, sans-serif;
+  --bg: #1f2130;
+  --bg-raised: #353850;
+  --bg-overlay: #3f4360;
+  --line: rgba(0, 0, 0, 0.45);
+  --line-strong: #6d719a;
+  --text: #e2e4f2;
+  --text-dim: #b3b7d1;
+  --text-faint: #8b8fae;
+  --accent: #19e66b;
+  --accent-2: #ffa31a;
+  --accent-3: #d8d253;
+  --accent-text: #04180b;
+  --c1: #19e66b;
+  --c2: #ffa31a;
+  --c3: #d8d253;
+  --c4: #ff6a3d;
+  --c5: #56d4ff;
+  --c6: #ff7ab8;
+  --backdrop: var(--bg);
+  --radius: 2px;
+}
+
+/* Raised panels and sunken displays. */
+[data-theme='retro'] :is(.sidebar, .player, .queue, .menu) {
+  box-shadow: inset 1px 1px 0 #6d719a, inset -1px -1px 0 #14151f;
+}
+[data-theme='retro'] :is(.btn:not(.btn-primary), .icon-btn:hover, .nav a[aria-current='page']) {
+  box-shadow: inset 1px 1px 0 #7a7ea8, inset -1px -1px 0 #101119;
+}
+html[data-theme='retro'] .now {
+  background: #05070a;
+  padding: 6px;
+  border: 1px solid #10111a;
+  box-shadow: inset 1px 1px 3px #000, 0 1px 0 #6d719a;
+}
+html[data-theme='retro'] :is(.now-title, .seek) { color: var(--accent); font-family: var(--font-mono); }
+html[data-theme='retro'] .now-title { font-size: 13px; }
+html[data-theme='retro'] :is(.now-artist, .now .fav) { color: #7fbf95; }

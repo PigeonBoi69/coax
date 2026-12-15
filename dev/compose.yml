@@ -1,0 +1,24 @@
+# A throwaway Navidrome for development, bound to this machine only.
+# Fill its library first:  node dev/make-test-library.mjs
+# Then:                    docker compose -f dev/compose.yml up -d
+# Web UI: http://127.0.0.1:4533  (admin / coax-dev-password)
+name: coax-dev
+
+services:
+  navidrome:
+    image: deluan/navidrome:0.65.0
+    ports:
+      - "127.0.0.1:4533:4533"
+    environment:
+      ND_DEVAUTOCREATEADMINPASSWORD: coax-dev-password
+      ND_ENABLEINSIGHTSCOLLECTOR: "false"
+      ND_ENABLEEXTERNALSERVICES: "false"
+      ND_ENABLEDOWNLOADS: "true"
+    volumes:
+      - coax-dev-music:/music:ro
+      - coax-dev-data:/data
+
+volumes:
+  coax-dev-music:
+    external: true
+  coax-dev-data:

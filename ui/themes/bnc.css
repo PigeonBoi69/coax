@@ -1,0 +1,26 @@
+/* BNC, the default: near-black with a cyan accent. */
+:root,
+[data-theme='bnc'] {
+  color-scheme: dark;
+  --font-display: 'Rajdhani', system-ui, sans-serif;
+  --bg: #0c0d10;
+  --bg-raised: #131418;
+  --bg-overlay: #1c1e24;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #e9eaee;
+  --text-dim: #a2a5af;
+  --text-faint: #70737e;
+  --accent: #3cc8dc;
+  --accent-2: #e8669a;
+  --accent-3: #9b87e0;
+  --accent-text: #04181c;
+  --c1: #3cc8dc;
+  --c2: #e8669a;
+  --c3: #9b87e0;
+  --c4: #e0a84e;
+  --c5: #55c296;
+  --c6: #e0776a;
+  --backdrop: var(--bg);
+  --radius: 6px;
+}

@@ -1,0 +1,25 @@
+/* Aurora: deep spruce with a mint accent. */
+[data-theme='aurora'] {
+  color-scheme: dark;
+  --font-display: 'Rajdhani', system-ui, sans-serif;
+  --bg: #0c1312;
+  --bg-raised: #121b1a;
+  --bg-overlay: #1a2624;
+  --line: rgba(140, 240, 210, 0.13);
+  --line-strong: rgba(140, 240, 210, 0.26);
+  --text: #e4fbf4;
+  --text-dim: #93c2b6;
+  --text-faint: #638b81;
+  --accent: #5ccca0;
+  --accent-2: #38bdf8;
+  --accent-3: #c084fc;
+  --accent-text: #032018;
+  --c1: #3cf2a6;
+  --c2: #38bdf8;
+  --c3: #c084fc;
+  --c4: #fbd34d;
+  --c5: #a3e635;
+  --c6: #fb7185;
+  --backdrop: var(--bg);
+  --radius: 8px;
+}

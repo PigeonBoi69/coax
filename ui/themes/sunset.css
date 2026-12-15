@@ -1,0 +1,25 @@
+/* Sunset: warm dark brown with an orange accent. */
+[data-theme='sunset'] {
+  color-scheme: dark;
+  --font-display: 'Rajdhani', system-ui, sans-serif;
+  --bg: #171114;
+  --bg-raised: #20171b;
+  --bg-overlay: #2b1f25;
+  --line: rgba(255, 170, 160, 0.14);
+  --line-strong: rgba(255, 170, 160, 0.28);
+  --text: #ffece4;
+  --text-dim: #cfa4b0;
+  --text-faint: #977084;
+  --accent: #e8895c;
+  --accent-2: #dd5f85;
+  --accent-3: #b866f7;
+  --accent-text: #1e0a10;
+  --c1: #ff8a4c;
+  --c2: #ff3d81;
+  --c3: #b866f7;
+  --c4: #ffd166;
+  --c5: #5eead4;
+  --c6: #ff5d5d;
+  --backdrop: var(--bg);
+  --radius: 10px;
+}

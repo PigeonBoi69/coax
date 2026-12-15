@@ -1,0 +1,22 @@
+/* Where the theme's colours show up. Loaded after the layout styles.
+   One accent for controls; other colour has to be saying something. */
+
+.shell, .login { background: var(--backdrop); }
+.sidebar, .queue, .player { background: var(--bg-raised); }
+
+.fav[aria-pressed='true'] { color: var(--fav); }
+.rating button.is-on, .rating button:hover { color: var(--star); }
+
+/* Genres and artists without pictures get a steady colour of their own, so
+   they can be found again by eye. */
+.genre-tile { border-color: transparent; background: color-mix(in srgb, var(--tone) 18%, var(--bg)); }
+.genre-tile:hover { background: color-mix(in srgb, var(--tone) 28%, var(--bg)); color: var(--text); }
+
+.cover.has-initials { background: color-mix(in srgb, var(--tone) 26%, var(--bg)); }
+.cover.has-initials .initials { color: color-mix(in srgb, var(--tone) 40%, var(--text)); }
+
+/* A wash taken from the artwork behind album and artist headers. */
+.hero { background: linear-gradient(180deg, color-mix(in srgb, var(--art, transparent) 20%, transparent), transparent); }
+
+.format.is-lossless { color: var(--c5); }
+.format.is-converting { color: var(--c4); }

@@ -1,0 +1,28 @@
+# Coax web app. Settings go in a .env file beside this one: see .env.example.
+name: coax
+
+services:
+  coax:
+    build: .
+    image: coax:latest
+    restart: unless-stopped
+    ports:
+      # This machine only. Other devices come in through your HTTPS reverse proxy.
+      - "${COAX_BIND:-127.0.0.1}:${COAX_PORT:-8787}:8787"
+    environment:
+      NAVIDROME_URL: ${NAVIDROME_URL:-}
+      ALLOWED_SERVERS: ${ALLOWED_SERVERS:-}
+      SECRET_KEY: ${SECRET_KEY:-}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      SESSION_DAYS: ${SESSION_DAYS:-}
+    extra_hosts:
+      # Lets NAVIDROME_URL point at a Navidrome running on the Docker host.
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  data:

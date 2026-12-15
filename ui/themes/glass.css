@@ -1,0 +1,30 @@
+/* Glass: frosted panels over soft colour. */
+[data-theme='glass'] {
+  color-scheme: dark;
+  --font-display: 'Rajdhani', system-ui, sans-serif;
+  --bg: #171130;
+  --bg-raised: rgba(255, 255, 255, 0.07);
+  --bg-overlay: rgba(44, 34, 78, 0.94);
+  --line: rgba(255, 255, 255, 0.13);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --text: #f6f4ff;
+  --text-dim: #c4bfe0;
+  --text-faint: #9791bb;
+  --accent: #7dd3fc;
+  --accent-2: #f9a8d4;
+  --accent-3: #c4b5fd;
+  --accent-text: #0b1030;
+  --c1: #7dd3fc;
+  --c2: #f9a8d4;
+  --c3: #c4b5fd;
+  --c4: #fde68a;
+  --c5: #86efac;
+  --c6: #fda4af;
+  --backdrop: radial-gradient(900px 700px at 10% 0%, rgba(96, 84, 190, 0.45), transparent 70%), radial-gradient(900px 700px at 100% 100%, rgba(40, 130, 170, 0.35), transparent 70%), var(--bg);
+  --radius: 12px;
+}
+
+[data-theme='glass'] :is(.sidebar, .player, .queue, .login-card) {
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+}

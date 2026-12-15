@@ -1,0 +1,25 @@
+/* Midnight OLED: true black, so unlit pixels stay off. */
+[data-theme='midnight'] {
+  color-scheme: dark;
+  --font-display: 'Rajdhani', system-ui, sans-serif;
+  --bg: #000000;
+  --bg-raised: #000000;
+  --bg-overlay: #111117;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --text: #e6e6ef;
+  --text-dim: #9494a6;
+  --text-faint: #64647a;
+  --accent: #a78bfa;
+  --accent-2: #f472b6;
+  --accent-3: #60a5fa;
+  --accent-text: #0d0620;
+  --c1: #a78bfa;
+  --c2: #f472b6;
+  --c3: #60a5fa;
+  --c4: #fbbf24;
+  --c5: #34d399;
+  --c6: #f87171;
+  --backdrop: #000000;
+  --radius: 6px;
+}
