@@ -28,7 +28,7 @@
     "electron-builder": "^26.18.0"
   },
   "author": "Coax",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "build": {
     "appId": "app.coax.player",
     "productName": "Coax",

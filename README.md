@@ -332,3 +332,7 @@ npm test
 The test login is in `dev/compose.yml`.
 
 `server/` is the backend, `core/` is the Navidrome client, `ui/` is plain HTML, CSS and JavaScript modules with no build step.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). The fonts in `ui/fonts` keep their own licences, which sit beside them.
